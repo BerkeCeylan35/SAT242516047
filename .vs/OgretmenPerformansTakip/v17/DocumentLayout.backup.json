@@ -1,0 +1,816 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\sharedresource.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:sharedresource.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\pages\\usermanagement.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\pages\\usermanagement.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\pages\\teacherlist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\pages\\teacherlist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\pages\\performancereport.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\pages\\performancereport.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\pages\\performancecriterialist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\pages\\performancecriterialist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\controllers\\culturecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:controllers\\culturecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\resources\\sharedresource.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:resources\\sharedresource.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\resources\\sharedresource.tr.resx||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:resources\\sharedresource.tr.resx||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\resources\\sharedresource.en.resx||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:resources\\sharedresource.en.resx||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\resources\\sharedresource.resx||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:resources\\sharedresource.resx||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\providers\\fileloggerprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:providers\\fileloggerprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\models\\ogretmencontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:models\\ogretmencontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\providers\\teacherprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:providers\\teacherprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\.dockerignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:.dockerignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111180450_AddGetActiveTeachersSP.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20260111180450_AddGetActiveTeachersSP.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\controllers\\pdfcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:controllers\\pdfcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\providers\\performanceprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:providers\\performanceprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\providers\\reportprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:providers\\reportprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\models\\teacherdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:models\\teacherdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111170430_AddTeacherLogTrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20260111170430_AddTeacherLogTrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111165758_AddReportView.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20260111165758_AddReportView.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\models\\vwteacherperformancesummary.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:models\\vwteacherperformancesummary.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\models\\teacherperformance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:models\\teacherperformance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\providers\\performancecriterionprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:providers\\performancecriterionprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\models\\performancecriterion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:models\\performancecriterion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111161604_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20260111161604_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\models\\teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:models\\teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\account\\identitynoopemailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\account\\identitynoopemailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\account\\pages\\manage\\externallogins.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\account\\pages\\manage\\externallogins.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\account\\pages\\manage\\enableauthenticator.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\account\\pages\\manage\\enableauthenticator.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\account\\pages\\externallogin.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\account\\pages\\externallogin.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\components\\account\\identityuseraccessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:components\\account\\identityuseraccessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|c:\\users\\berke\\source\\repos\\ogretmenperformanstakip\\data\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{154E0DCF-B1F4-48B6-84FC-021F17CA1743}|OgretmenPerformansTakip.csproj|solutionrelative:data\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 284,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserManagement.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\UserManagement.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\UserManagement.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\UserManagement.razor",
+              "RelativeToolTip": "Components\\Pages\\UserManagement.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-13T13:26:17.21Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAswIMAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T11:52:28.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SharedResource.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\SharedResource.cs",
+              "RelativeDocumentMoniker": "SharedResource.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\SharedResource.cs",
+              "RelativeToolTip": "SharedResource.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T13:32:27.297Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAMAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:37:40.624Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TeacherList.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\TeacherList.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\TeacherList.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\TeacherList.razor",
+              "RelativeToolTip": "Components\\Pages\\TeacherList.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T13:44:30.908Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PerformanceCriteriaList.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\PerformanceCriteriaList.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\PerformanceCriteriaList.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\PerformanceCriteriaList.razor",
+              "RelativeToolTip": "Components\\Pages\\PerformanceCriteriaList.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:35:46.683Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PerformanceReport.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\PerformanceReport.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\PerformanceReport.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\PerformanceReport.razor",
+              "RelativeToolTip": "Components\\Pages\\PerformanceReport.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:48:51.476Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CultureController.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Controllers\\CultureController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CultureController.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Controllers\\CultureController.cs",
+              "RelativeToolTip": "Controllers\\CultureController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T17:46:05.851Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SharedResource.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.cs",
+              "RelativeDocumentMoniker": "Resources\\SharedResource.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.cs",
+              "RelativeToolTip": "Resources\\SharedResource.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAIAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T17:41:18.379Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SharedResource.tr.resx",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.tr.resx",
+              "RelativeDocumentMoniker": "Resources\\SharedResource.tr.resx",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.tr.resx",
+              "RelativeToolTip": "Resources\\SharedResource.tr.resx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-01-13T13:18:46.485Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SharedResource.en.resx",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.en.resx",
+              "RelativeDocumentMoniker": "Resources\\SharedResource.en.resx",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.en.resx",
+              "RelativeToolTip": "Resources\\SharedResource.en.resx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-01-13T13:18:40.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Dockerfile",
+              "RelativeDocumentMoniker": "Dockerfile",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Dockerfile",
+              "RelativeToolTip": "Dockerfile",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-11T18:25:22.598Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SharedResource.resx",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.resx",
+              "RelativeDocumentMoniker": "Resources\\SharedResource.resx",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Resources\\SharedResource.resx",
+              "RelativeToolTip": "Resources\\SharedResource.resx",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-01-13T12:49:01.739Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-11T12:52:48.365Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "FileLoggerProvider.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\FileLoggerProvider.cs",
+              "RelativeDocumentMoniker": "Providers\\FileLoggerProvider.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\FileLoggerProvider.cs",
+              "RelativeToolTip": "Providers\\FileLoggerProvider.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T12:30:28.922Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "TeacherProvider.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\TeacherProvider.cs",
+              "RelativeDocumentMoniker": "Providers\\TeacherProvider.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\TeacherProvider.cs",
+              "RelativeToolTip": "Providers\\TeacherProvider.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAiwBwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T14:52:18.792Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "docker-compose.yml",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\docker-compose.yml",
+              "RelativeDocumentMoniker": "docker-compose.yml",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\docker-compose.yml",
+              "RelativeToolTip": "docker-compose.yml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
+              "WhenOpened": "2026-01-11T18:50:49.112Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OgretmenContext.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\OgretmenContext.cs",
+              "RelativeDocumentMoniker": "Models\\OgretmenContext.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\OgretmenContext.cs",
+              "RelativeToolTip": "Models\\OgretmenContext.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAmwFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T14:46:45.192Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-11T19:26:03.768Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": ".dockerignore",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\.dockerignore",
+              "RelativeDocumentMoniker": ".dockerignore",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\.dockerignore",
+              "RelativeToolTip": ".dockerignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-11T19:47:34.545Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "20260111180450_AddGetActiveTeachersSP.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111180450_AddGetActiveTeachersSP.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260111180450_AddGetActiveTeachersSP.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111180450_AddGetActiveTeachersSP.cs",
+              "RelativeToolTip": "Migrations\\20260111180450_AddGetActiveTeachersSP.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:04:50.212Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ReportProvider.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\ReportProvider.cs",
+              "RelativeDocumentMoniker": "Providers\\ReportProvider.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\ReportProvider.cs",
+              "RelativeToolTip": "Providers\\ReportProvider.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAxwEQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:48:21.569Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PdfController.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Controllers\\PdfController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PdfController.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Controllers\\PdfController.cs",
+              "RelativeToolTip": "Controllers\\PdfController.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAKoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T17:14:30.973Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "PerformanceProvider.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\PerformanceProvider.cs",
+              "RelativeDocumentMoniker": "Providers\\PerformanceProvider.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\PerformanceProvider.cs",
+              "RelativeToolTip": "Providers\\PerformanceProvider.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAAwDQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:42:14.103Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "TeacherDetailDTO.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\TeacherDetailDTO.cs",
+              "RelativeDocumentMoniker": "Models\\TeacherDetailDTO.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\TeacherDetailDTO.cs",
+              "RelativeToolTip": "Models\\TeacherDetailDTO.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAowBMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T17:18:07.13Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "VwTeacherPerformanceSummary.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\VwTeacherPerformanceSummary.cs",
+              "RelativeDocumentMoniker": "Models\\VwTeacherPerformanceSummary.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\VwTeacherPerformanceSummary.cs",
+              "RelativeToolTip": "Models\\VwTeacherPerformanceSummary.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:47:49.699Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "20260111170430_AddTeacherLogTrigger.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111170430_AddTeacherLogTrigger.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260111170430_AddTeacherLogTrigger.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111170430_AddTeacherLogTrigger.cs",
+              "RelativeToolTip": "Migrations\\20260111170430_AddTeacherLogTrigger.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAQwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T17:04:30.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:55:55.353Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "20260111165758_AddReportView.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111165758_AddReportView.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260111165758_AddReportView.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111165758_AddReportView.cs",
+              "RelativeToolTip": "Migrations\\20260111165758_AddReportView.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:57:59.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Routes.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Routes.razor",
+              "RelativeDocumentMoniker": "Components\\Routes.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Routes.razor",
+              "RelativeToolTip": "Components\\Routes.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:36:06.841Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\App.razor",
+              "RelativeDocumentMoniker": "Components\\App.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\App.razor",
+              "RelativeToolTip": "Components\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:36:08.068Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "Components\\_Imports.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\_Imports.razor",
+              "RelativeToolTip": "Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:36:09.142Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "TeacherPerformance.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\TeacherPerformance.cs",
+              "RelativeDocumentMoniker": "Models\\TeacherPerformance.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\TeacherPerformance.cs",
+              "RelativeToolTip": "Models\\TeacherPerformance.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBEAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:41:50.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:36:26.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Error.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\Error.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Error.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Pages\\Error.razor",
+              "RelativeToolTip": "Components\\Pages\\Error.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T16:36:27.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "PerformanceCriterionProvider.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\PerformanceCriterionProvider.cs",
+              "RelativeDocumentMoniker": "Providers\\PerformanceCriterionProvider.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Providers\\PerformanceCriterionProvider.cs",
+              "RelativeToolTip": "Providers\\PerformanceCriterionProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:34:34.084Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "PerformanceCriterion.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\PerformanceCriterion.cs",
+              "RelativeDocumentMoniker": "Models\\PerformanceCriterion.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\PerformanceCriterion.cs",
+              "RelativeToolTip": "Models\\PerformanceCriterion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:33:19.644Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "20260111161604_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111161604_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260111161604_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Migrations\\20260111161604_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260111161604_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T16:16:05.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Teacher.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\Teacher.cs",
+              "RelativeDocumentMoniker": "Models\\Teacher.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Models\\Teacher.cs",
+              "RelativeToolTip": "Models\\Teacher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T14:47:12.455Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IdentityNoOpEmailSender.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\IdentityNoOpEmailSender.cs",
+              "RelativeDocumentMoniker": "Components\\Account\\IdentityNoOpEmailSender.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\IdentityNoOpEmailSender.cs",
+              "RelativeToolTip": "Components\\Account\\IdentityNoOpEmailSender.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T15:19:59.196Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "IdentityUserAccessor.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\IdentityUserAccessor.cs",
+              "RelativeDocumentMoniker": "Components\\Account\\IdentityUserAccessor.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\IdentityUserAccessor.cs",
+              "RelativeToolTip": "Components\\Account\\IdentityUserAccessor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T15:22:00.653Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "ExternalLogin.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\ExternalLogin.razor",
+              "RelativeDocumentMoniker": "Components\\Account\\Pages\\ExternalLogin.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\ExternalLogin.razor",
+              "RelativeToolTip": "Components\\Account\\Pages\\ExternalLogin.razor",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAQwMQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T15:27:33.872Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Register.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\Register.razor",
+              "RelativeDocumentMoniker": "Components\\Account\\Pages\\Register.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\Register.razor",
+              "RelativeToolTip": "Components\\Account\\Pages\\Register.razor",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAQwJIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T15:29:47.882Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "ExternalLogins.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\Manage\\ExternalLogins.razor",
+              "RelativeDocumentMoniker": "Components\\Account\\Pages\\Manage\\ExternalLogins.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\Manage\\ExternalLogins.razor",
+              "RelativeToolTip": "Components\\Account\\Pages\\Manage\\ExternalLogins.razor",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAQwI0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T15:33:21.691Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "EnableAuthenticator.razor",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\Manage\\EnableAuthenticator.razor",
+              "RelativeDocumentMoniker": "Components\\Account\\Pages\\Manage\\EnableAuthenticator.razor",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Components\\Account\\Pages\\Manage\\EnableAuthenticator.razor",
+              "RelativeToolTip": "Components\\Account\\Pages\\Manage\\EnableAuthenticator.razor",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAQwKwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T15:30:33.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Data\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "Data\\UnitOfWork.cs",
+              "ToolTip": "C:\\Users\\berke\\source\\repos\\OgretmenPerformansTakip\\Data\\UnitOfWork.cs",
+              "RelativeToolTip": "Data\\UnitOfWork.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAkwCQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T14:50:50.473Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 55,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

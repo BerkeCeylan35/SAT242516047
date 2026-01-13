@@ -1,0 +1,103 @@
+@page "/users"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.Extensions.Localization
+@using OgretmenPerformansTakip
+
+@* Sadece Adminler bu sayfaya girebilir *@
+@attribute [Authorize(Roles = "Admin")]
+
+@inject UserManager<IdentityUser> UserManager
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="container mt-4">
+    <h3>@Localizer["UserManagement"]</h3>
+
+    @if (_users == null)
+    {
+        <p>@Localizer["Loading"]</p>
+    }
+    else
+    {
+        <table class="table table-striped shadow-sm mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Localizer["Email"]</th>
+                    <th>ID</th>
+                    <th>@Localizer["Role"]</th>
+                    <th>@Localizer["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in _users)
+                {
+                    <tr>
+                        <td>@user.Email</td>
+                        <td><small class="text-muted">@user.Id</small></td>
+                        <td>
+                            @if (_adminUserIds.Contains(user.Id))
+                            {
+                                <span class="badge bg-success">Admin</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">User</span>
+                            }
+                        </td>
+                        <td>
+                            @if (_adminUserIds.Contains(user.Id))
+                            {
+                                <button class="btn btn-sm btn-warning" @onclick="() => ToggleAdmin(user, false)">
+                                    @Localizer["RevokeAdmin"]
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-success" @onclick="() => ToggleAdmin(user, true)">
+                                    @Localizer["MakeAdmin"]
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private List<IdentityUser> _users;
+    private HashSet<string> _adminUserIds = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _users = await UserManager.Users.ToListAsync();
+        _adminUserIds.Clear();
+
+        // Kimlerin Admin olduğunu bul
+        foreach (var user in _users)
+        {
+            if (await UserManager.IsInRoleAsync(user, "Admin"))
+            {
+                _adminUserIds.Add(user.Id);
+            }
+        }
+    }
+
+    private async Task ToggleAdmin(IdentityUser user, bool makeAdmin)
+    {
+        if (makeAdmin)
+            await UserManager.AddToRoleAsync(user, "Admin");
+        else
+            await UserManager.RemoveFromRoleAsync(user, "Admin");
+
+        await LoadData();
+    }
+}

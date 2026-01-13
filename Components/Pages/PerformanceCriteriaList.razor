@@ -1,0 +1,104 @@
+﻿@page "/criteria"
+@rendermode InteractiveServer
+@using Providers
+@using OgretmenPerformansTakip.Models
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using OgretmenPerformansTakip
+
+@attribute [Authorize]
+
+@inject PerformanceCriterionProvider CriteriaProvider
+@inject IStringLocalizer<SharedResource> Localizer
+@inject IJSRuntime JSRuntime
+
+<h3>@Localizer["Performance"]</h3>
+<p>@Localizer["CriteriaManagementInfo"]</p>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="input-group">
+            <input type="text" class="form-control" placeholder="@Localizer["CriteriaName"]..." @bind="_newCriteriaName" />
+            <button class="btn btn-success" @onclick="AddCriteria">
+                <i class="bi bi-plus-circle"></i> @Localizer["Add"]
+            </button>
+        </div>
+        @if (!string.IsNullOrEmpty(_message))
+        {
+            <div class="text-danger mt-1">@_message</div>
+        }
+    </div>
+</div>
+
+@if (_criteriaList == null)
+{
+    <p><em>Yükleniyor...</em></p>
+}
+else if (_criteriaList.Count == 0)
+{
+    <div class="alert alert-warning">@Localizer["NoCriteria"]</div>
+}
+else
+{
+    <table class="table table-bordered table-hover w-75">
+        <thead class="table-light">
+            <tr>
+                <th>@Localizer["CriteriaName"]</th>
+                <th style="width: 100px;">@Localizer["Actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in _criteriaList)
+            {
+                <tr>
+                    <td>@item.CriteriaName</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" @onclick="() => DeleteCriteria(item.CriteriaId)">
+                            @Localizer["Delete"]
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<PerformanceCriterion>? _criteriaList;
+    private string _newCriteriaName = "";
+    private string _message = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _criteriaList = await CriteriaProvider.GetAllAsync();
+    }
+
+    private async Task AddCriteria()
+    {
+        if (string.IsNullOrWhiteSpace(_newCriteriaName))
+        {
+            _message = "Lütfen bir kriter adı yazın.";
+            return;
+        }
+
+        await CriteriaProvider.InsertAsync(_newCriteriaName);
+        _newCriteriaName = ""; // Kutuyu temizle
+        _message = "";
+        await LoadData(); // Listeyi yenile
+    }
+
+    private async Task DeleteCriteria(int id)
+    {
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", Localizer["ConfirmDelete"].Value);
+        if (confirmed)
+        {
+            await CriteriaProvider.DeleteAsync(id);
+            await LoadData();
+        }
+    }
+}

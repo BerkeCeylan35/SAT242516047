@@ -1,0 +1,332 @@
+﻿@page "/teachers"
+@rendermode InteractiveServer
+@using Providers
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@using System.Security.Claims
+@using OgretmenPerformansTakip.Models
+@using Microsoft.Extensions.Localization
+@using OgretmenPerformansTakip
+
+@attribute [Authorize]
+
+@inject TeacherProvider TeacherProvider
+@inject PerformanceCriterionProvider CriteriaProvider
+@inject PerformanceProvider PerformanceProvider
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResource> Localizer
+@inject IJSRuntime JSRuntime
+
+<h3>@Localizer["TeacherListTitle"]</h3>
+
+<div class="alert alert-info py-2">
+    <small>@Localizer["User"]: @_currentUserId</small>
+</div>
+
+<div class="mb-3">
+    <button class="btn btn-primary" @onclick="OpenAddModal">
+        <i class="bi bi-plus-circle"></i> @Localizer["AddNewTeacher"]
+    </button>
+
+    <button class="btn btn-warning ms-2" @onclick="LoadWithSP">
+        <i class="bi bi-lightning-charge-fill"></i> @Localizer["ListWithSP"]
+    </button>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" placeholder="@Localizer["Search"]" @bind="_searchText" @bind:event="oninput" />
+        </div>
+    </div>
+    <div class="col-md-4">
+        <select class="form-select" @bind="_selectedBranch">
+            <option value="">@Localizer["AllBranches"]</option>
+            @foreach (var branch in _branches)
+            {
+                <option value="@branch">@branch</option>
+            }
+        </select>
+    </div>
+</div>
+
+@if (_teachers == null)
+{
+    <p><em>@Localizer["Loading"]</em></p>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>@Localizer["NameSurname"]</th>
+                <th>@Localizer["Branch"]</th>
+                <th>@Localizer["SicilNo"]</th>
+                <th style="width: 250px;">@Localizer["Actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var teacher in FilteredTeachers)
+            {
+                <tr>
+                    <td>@teacher.FirstName @teacher.LastName</td>
+                    <td>@teacher.Branch</td>
+                    <td>@teacher.SicilNo</td>
+                    <td>
+                        <button class="btn btn-sm btn-success me-1" @onclick="() => OpenGradeModal(teacher)">
+                            <i class="bi bi-star-fill"></i> @Localizer["Grade"]
+                        </button>
+
+                        <button class="btn btn-sm btn-warning me-1" @onclick="() => OpenEditModal(teacher)">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        
+                        @* Sadece Adminler Silme Butonunu Görür *@
+                        <AuthorizeView Roles="Admin">
+                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteTeacher(teacher.TeacherId)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </AuthorizeView>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (_isModalOpen)
+{
+    <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Localizer["TeacherInfo"]</h5>
+                    <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                </div>
+                <div class="modal-body">
+                    @if (!string.IsNullOrEmpty(_modalErrorMessage))
+                    {
+                        <div class="alert alert-danger">@_modalErrorMessage</div>
+                    }
+                    <div class="mb-2"><label>@Localizer["Name"]</label><input class="form-control" @bind="_firstName" /></div>
+                    <div class="mb-2"><label>@Localizer["Surname"]</label><input class="form-control" @bind="_lastName" /></div>
+                    <div class="mb-2"><label>@Localizer["Branch"]</label><input class="form-control" @bind="_branch" /></div>
+                    <div class="mb-2"><label>@Localizer["SicilNo"]</label><input class="form-control" @bind="_sicilNo" /></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="CloseModal">@Localizer["Cancel"]</button>
+                    <button class="btn btn-primary" @onclick="SaveTeacher">@Localizer["Save"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (_isGradeModalOpen && _scoringTeacher != null)
+{
+    <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">@Localizer["PerformanceEvaluation"]: @_scoringTeacher.FirstName @_scoringTeacher.LastName</h5>
+                    <button type="button" class="btn-close btn-close-white" @onclick="CloseGradeModal"></button>
+                </div>
+                <div class="modal-body">
+                    @if (_scoreList == null)
+                    {
+                        <p>@Localizer["Loading"]</p>
+                    }
+                    else if (_scoreList.Count == 0)
+                    {
+                        <div class="alert alert-warning">@Localizer["NoCriteriaWarning"]</div>
+                    }
+                    else
+                    {
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>@Localizer["CriteriaName"]</th>
+                                    <th style="width: 150px;">@Localizer["ScoreRange"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in _scoreList)
+                                {
+                                    <tr>
+                                        <td>@item.CriteriaName</td>
+                                        <td>
+                                            <input type="number" min="0" max="100" class="form-control" @bind="item.CurrentScore" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="CloseGradeModal">@Localizer["Cancel"]</button>
+                    <button class="btn btn-success" @onclick="SaveGrades">@Localizer["SaveGrades"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    // --- ÖĞRETMEN YÖNETİMİ DEĞİŞKENLERİ ---
+    private List<OgretmenPerformansTakip.Models.Teacher>? _teachers;
+    private bool _isModalOpen = false;
+    private OgretmenPerformansTakip.Models.Teacher? _editTeacher;
+    private string _firstName = "", _lastName = "", _branch = "", _sicilNo = "", _currentUserId = "", _modalErrorMessage = "";
+    private string _searchText = "";
+    private string _selectedBranch = "";
+    private List<string> _branches = new();
+
+    // --- PUANLAMA SİSTEMİ DEĞİŞKENLERİ ---
+    private bool _isGradeModalOpen = false;
+    private OgretmenPerformansTakip.Models.Teacher? _scoringTeacher;
+    private List<ScoreViewModel>? _scoreList;
+
+    public class ScoreViewModel
+    {
+        public int CriteriaId { get; set; }
+        public string CriteriaName { get; set; } = "";
+        public int CurrentScore { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        _currentUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? user.FindFirst("sub")?.Value;
+        await LoadTeachers();
+    }
+
+    private async Task LoadTeachers() 
+    {
+        _teachers = await TeacherProvider.GetAllAsync();
+        UpdateBranches();
+    }
+
+    // --- YENİ EKLENEN SP METODU ---
+    private async Task LoadWithSP()
+    {
+        // Entity Framework LINQ yerine Stored Procedure çalıştırır
+        _teachers = await TeacherProvider.GetActiveTeachersViaSPAsync();
+        UpdateBranches();
+    }
+
+    private void UpdateBranches()
+    {
+        if (_teachers != null)
+        {
+            _branches = _teachers.Where(t => t.IsActive == true)
+                                 .Select(t => t.Branch)
+                                 .Where(b => !string.IsNullOrEmpty(b))
+                                 .Distinct()
+                                 .OrderBy(b => b)
+                                 .ToList();
+        }
+    }
+
+    private IEnumerable<Teacher> FilteredTeachers
+    {
+        get
+        {
+            if (_teachers == null) return Enumerable.Empty<Teacher>();
+
+            var query = _teachers.Where(t => t.IsActive == true);
+
+            if (!string.IsNullOrWhiteSpace(_searchText))
+            {
+                query = query.Where(t => (t.FirstName + " " + t.LastName).Contains(_searchText, StringComparison.OrdinalIgnoreCase) || t.SicilNo.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(_selectedBranch))
+            {
+                query = query.Where(t => t.Branch == _selectedBranch);
+            }
+
+            return query;
+        }
+    }
+    // -----------------------------
+
+    private void OpenAddModal() { _editTeacher = null; _firstName = _lastName = _branch = _sicilNo = _modalErrorMessage = ""; _isModalOpen = true; }
+    private void OpenEditModal(Teacher t) { _editTeacher = t; _firstName = t.FirstName; _lastName = t.LastName; _branch = t.Branch; _sicilNo = t.SicilNo; _modalErrorMessage = ""; _isModalOpen = true; }
+    private void CloseModal() => _isModalOpen = false;
+    
+    private async Task DeleteTeacher(int id) 
+    {
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", Localizer["ConfirmDelete"].Value);
+        if (confirmed) { await TeacherProvider.DeleteAsync(id); await LoadTeachers(); }
+    }
+
+    private async Task SaveTeacher()
+    {
+        if (string.IsNullOrWhiteSpace(_firstName) || string.IsNullOrWhiteSpace(_lastName) || string.IsNullOrWhiteSpace(_sicilNo)) { _modalErrorMessage = Localizer["MissingInfo"]; return; }
+        if (string.IsNullOrEmpty(_currentUserId)) { _modalErrorMessage = Localizer["SessionError"]; return; }
+
+        _modalErrorMessage = "";
+
+        try
+        {
+            if (_editTeacher == null)
+            {
+                await TeacherProvider.InsertAsync(_firstName, _lastName, _branch, _sicilNo, _currentUserId);
+            }
+            else
+            {
+                await TeacherProvider.UpdateAsync(_editTeacher.TeacherId, _firstName, _lastName, _branch, _sicilNo);
+            }
+
+            _isModalOpen = false;
+            await LoadTeachers();
+        }
+        catch (Exception ex)
+        {
+            var gercekHata = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+            _modalErrorMessage = Localizer["RecordError"] + ": " + gercekHata;
+        }
+    }
+
+    // --- PUANLAMA METODLARI ---
+
+    private async Task OpenGradeModal(Teacher teacher)
+    {
+        _scoringTeacher = teacher;
+        _scoreList = new List<ScoreViewModel>();
+
+        var allCriteria = await CriteriaProvider.GetAllAsync();
+        var existingScores = await PerformanceProvider.GetByTeacherIdAsync(teacher.TeacherId);
+
+        foreach (var criteria in allCriteria)
+        {
+            var match = existingScores.FirstOrDefault(s => s.CriteriaId == criteria.CriteriaId);
+            _scoreList.Add(new ScoreViewModel
+                {
+                    CriteriaId = criteria.CriteriaId,
+                    CriteriaName = criteria.CriteriaName,
+                    CurrentScore = match != null ? match.Score : 0
+                });
+        }
+
+        _isGradeModalOpen = true;
+    }
+
+    private void CloseGradeModal() => _isGradeModalOpen = false;
+
+    private async Task SaveGrades()
+    {
+        if (_scoringTeacher == null || _scoreList == null) return;
+
+        foreach (var item in _scoreList)
+        {
+            await PerformanceProvider.SaveScoreAsync(_scoringTeacher.TeacherId, item.CriteriaId, item.CurrentScore);
+        }
+
+        _isGradeModalOpen = false;
+    }
+}

@@ -1,0 +1,144 @@
+﻿@page "/report"
+@rendermode InteractiveServer
+@using Providers
+@using OgretmenPerformansTakip.Models
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using OgretmenPerformansTakip
+@using OgretmenPerformansTakip.Controllers;
+
+@attribute [Authorize]
+
+@inject ReportProvider ReportProvider
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>📊 @Localizer["DetailedPerformanceReport"]</h3>
+
+    <a href="api/pdf/download" target="_blank" class="btn btn-danger">
+        <i class="bi bi-file-earmark-pdf-fill"></i> @Localizer["DownloadPdf"]
+    </a>
+</div>
+
+@if (_reportData == null)
+{
+    <p><em>@Localizer["Loading"]</em></p>
+}
+else if (_reportData.Count == 0)
+{
+    <div class="alert alert-warning">
+        @Localizer["NoGradesYet"]
+    </div>
+}
+else
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 50px;">@Localizer["Rank"]</th>
+                        <th style="width: 200px;">@Localizer["Teacher"]</th>
+                        <th>@Localizer["ReceivedGrades"]</th>
+                        <th class="text-center" style="width: 100px;">@Localizer["Average"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int rank = 1;
+                    }
+                    @foreach (var item in _reportData)
+                    {
+                        <tr>
+                            <td class="fw-bold">@(rank++)</td>
+                            <td>
+                                <div class="fw-bold">@item.FullName</div>
+                                <div class="text-muted small">@item.Branch</div>
+                                <div class="text-muted small" style="font-size: 0.75rem;">@Localizer["SicilNo"]: @item.SicilNo</div>
+                            </td>
+                            <td>
+                                @if (item.Scores.Count > 0)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var score in item.Scores)
+                                        {
+                                            var badgeColor = score.Score >= 80 ? "bg-success" : (score.Score >= 50 ? "bg-warning text-dark" : "bg-danger");
+                                            <span class="badge @badgeColor border" style="font-weight: normal;">
+                                                @score.CriteriaName: <strong>@score.Score</strong>
+                                            </span>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">@Localizer["NoGradesEntered"]</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <h4 class="mb-0">
+                                    <span class="badge rounded-pill bg-dark">@item.AverageScore</span>
+                                </h4>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="bi bi-bar-chart-fill text-primary"></i> @Localizer["SuccessChart"]</h5>
+        </div>
+        <div class="card-body">
+
+            <div class="d-flex justify-content-center align-items-end pb-3" style="height: 450px; gap: 30px;">
+
+                @foreach (var item in _reportData.Take(10))
+                {
+                    <div class="d-flex flex-column align-items-center" style="width: 50px;">
+
+                        <span class="fw-bold mb-2">@Math.Round(item.AverageScore)</span>
+
+                        <div class="w-100 rounded-top shadow-sm @GetColorClass(item.AverageScore)"
+                             style="height: @((item.AverageScore * 3) - 20)px; min-height: 5px; transition: height 1s ease-in-out;"
+                             title="@item.FullName: @item.AverageScore">
+                        </div>
+
+                        <div class="text-muted small mt-3 text-end"
+                             style="writing-mode: vertical-rl;
+                                    transform: rotate(180deg);
+                                    height: 120px;
+                                    white-space: nowrap;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;">
+                            @item.FullName
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="text-center text-muted mt-2 small border-top pt-2">
+                @Localizer["ChartNote"]
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<TeacherDetailDTO>? _reportData;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _reportData = await ReportProvider.GetDetailedReportAsync();
+    }
+
+    // --- EKSİK OLAN METOT BURAYA EKLENDİ ---
+    private string GetColorClass(double score)
+    {
+        if (score >= 85) return "bg-success";        // Yeşil
+        if (score >= 70) return "bg-primary";        // Mavi
+        if (score >= 50) return "bg-warning text-dark"; // Sarı
+        return "bg-danger";                          // Kırmızı
+    }
+}
