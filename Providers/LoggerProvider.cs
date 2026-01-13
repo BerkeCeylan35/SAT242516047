@@ -3,7 +3,7 @@ using OgretmenPerformansTakip.Data;
 using Microsoft.EntityFrameworkCore;
 using OgretmenPerformansTakip.Models;
 
-namespace Providers
+namespace OgretmenPerformansTakip.Providers
 {
     public class LoggerProvider
     {

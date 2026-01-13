@@ -267,4 +267,16 @@
   <data name="AllBranches" xml:space="preserve">
     <value>Tüm Branşlar</value>
   </data>
+  <data name="SystemLogs" xml:space="preserve">
+    <value>Sistem Kayıtları (Log)</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Tablo</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
 </root>

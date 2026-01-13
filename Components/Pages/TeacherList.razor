@@ -1,6 +1,6 @@
 ﻿@page "/teachers"
 @rendermode InteractiveServer
-@using Providers
+@using OgretmenPerformansTakip.Providers
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components.Authorization
 @using System.Security.Claims
@@ -20,16 +20,12 @@
 
 <h3>@Localizer["TeacherListTitle"]</h3>
 
-<div class="alert alert-info py-2">
-    <small>@Localizer["User"]: @_currentUserId</small>
-</div>
-
 <div class="mb-3">
-    <button class="btn btn-primary" @onclick="OpenAddModal">
+    <button class="btn btn-primary" @onclick='() => OnClick_Operation("Add")'>
         <i class="bi bi-plus-circle"></i> @Localizer["AddNewTeacher"]
     </button>
 
-    <button class="btn btn-warning ms-2" @onclick="LoadWithSP">
+    <button class="btn btn-warning ms-2" @onclick="OnChange_Filter_Reset">
         <i class="bi bi-lightning-charge-fill"></i> @Localizer["ListWithSP"]
     </button>
 </div>
@@ -38,11 +34,11 @@
     <div class="col-md-6">
         <div class="input-group">
             <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" placeholder="@Localizer["Search"]" @bind="_searchText" @bind:event="oninput" />
+            <input type="text" class="form-control" placeholder="@Localizer["Search"]" value="@_teacherParams.SearchText" @onchange='(e) => OnChange_Filter(e, "Search")' />
         </div>
     </div>
     <div class="col-md-4">
-        <select class="form-select" @bind="_selectedBranch">
+        <select class="form-select" value="@_teacherParams.Branch" @onchange='(e) => OnChange_Filter(e, "Branch")'>
             <option value="">@Localizer["AllBranches"]</option>
             @foreach (var branch in _branches)
             {
@@ -50,6 +46,24 @@
             }
         </select>
     </div>
+    <div class="col-md-2">
+        <select class="form-select" value="@_teacherParams.OrderBy" @onchange="OnChange_OrderBy">
+            <option value="">Sıralama</option>
+            <option value="NameAsc">Ad (A-Z)</option>
+            <option value="NameDesc">Ad (Z-A)</option>
+            <option value="BranchAsc">Branş (A-Z)</option>
+            <option value="BranchDesc">Branş (Z-A)</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-2 text-end">
+    <label>Sayfa Boyutu:</label>
+    <select class="form-select d-inline-block w-auto" value="@_teacherParams.PageSize" @onchange="OnChange_PageSize">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+    </select>
 </div>
 
 @if (_teachers == null)
@@ -68,24 +82,24 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var teacher in FilteredTeachers)
+            @foreach (var teacher in _teachers)
             {
                 <tr>
                     <td>@teacher.FirstName @teacher.LastName</td>
                     <td>@teacher.Branch</td>
                     <td>@teacher.SicilNo</td>
                     <td>
-                        <button class="btn btn-sm btn-success me-1" @onclick="() => OpenGradeModal(teacher)">
+                        <button class="btn btn-sm btn-success me-1" @onclick='() => OnClick_Operation("Grade", teacher)'>
                             <i class="bi bi-star-fill"></i> @Localizer["Grade"]
                         </button>
 
-                        <button class="btn btn-sm btn-warning me-1" @onclick="() => OpenEditModal(teacher)">
+                        <button class="btn btn-sm btn-warning me-1" @onclick='() => OnClick_Operation("Edit", teacher)'>
                             <i class="bi bi-pencil"></i>
                         </button>
                         
                         @* Sadece Adminler Silme Butonunu Görür *@
                         <AuthorizeView Roles="Admin">
-                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteTeacher(teacher.TeacherId)">
+                            <button class="btn btn-sm btn-danger" @onclick='() => OnClick_Operation("Delete", teacher)'>
                                 <i class="bi bi-trash"></i>
                             </button>
                         </AuthorizeView>
@@ -94,6 +108,17 @@ else
             }
         </tbody>
     </table>
+
+    <!-- Sayfalama Butonları -->
+    <div class="d-flex justify-content-center gap-2 mt-3">
+        <button class="btn btn-outline-primary" @onclick="() => OnChange_PageNumber(_teacherParams.PageNumber - 1)" disabled="@(_teacherParams.PageNumber <= 1)">
+            <i class="bi bi-chevron-left"></i> Önceki
+        </button>
+        <span class="align-self-center">Sayfa @_teacherParams.PageNumber</span>
+        <button class="btn btn-outline-primary" @onclick="() => OnChange_PageNumber(_teacherParams.PageNumber + 1)" disabled="@(_teachers.Count < _teacherParams.PageSize)">
+            Sonraki <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
 }
 
 @if (_isModalOpen)
@@ -103,7 +128,7 @@ else
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">@Localizer["TeacherInfo"]</h5>
-                    <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                    <button type="button" class="btn-close" @onclick="OnClick_Cancel"></button>
                 </div>
                 <div class="modal-body">
                     @if (!string.IsNullOrEmpty(_modalErrorMessage))
@@ -116,8 +141,8 @@ else
                     <div class="mb-2"><label>@Localizer["SicilNo"]</label><input class="form-control" @bind="_sicilNo" /></div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-secondary" @onclick="CloseModal">@Localizer["Cancel"]</button>
-                    <button class="btn btn-primary" @onclick="SaveTeacher">@Localizer["Save"]</button>
+                    <button class="btn btn-secondary" @onclick="OnClick_Cancel">@Localizer["Cancel"]</button>
+                    <button class="btn btn-primary" @onclick="OnClick_Save">@Localizer["Save"]</button>
                 </div>
             </div>
         </div>
@@ -131,7 +156,7 @@ else
             <div class="modal-content">
                 <div class="modal-header bg-success text-white">
                     <h5 class="modal-title">@Localizer["PerformanceEvaluation"]: @_scoringTeacher.FirstName @_scoringTeacher.LastName</h5>
-                    <button type="button" class="btn-close btn-close-white" @onclick="CloseGradeModal"></button>
+                    <button type="button" class="btn-close btn-close-white" @onclick="OnClick_Cancel"></button>
                 </div>
                 <div class="modal-body">
                     @if (_scoreList == null)
@@ -166,8 +191,8 @@ else
                     }
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-secondary" @onclick="CloseGradeModal">@Localizer["Cancel"]</button>
-                    <button class="btn btn-success" @onclick="SaveGrades">@Localizer["SaveGrades"]</button>
+                    <button class="btn btn-secondary" @onclick="OnClick_Cancel">@Localizer["Cancel"]</button>
+                    <button class="btn btn-success" @onclick="OnClick_Save">@Localizer["SaveGrades"]</button>
                 </div>
             </div>
         </div>
@@ -180,9 +205,8 @@ else
     private bool _isModalOpen = false;
     private OgretmenPerformansTakip.Models.Teacher? _editTeacher;
     private string _firstName = "", _lastName = "", _branch = "", _sicilNo = "", _currentUserId = "", _modalErrorMessage = "";
-    private string _searchText = "";
-    private string _selectedBranch = "";
     private List<string> _branches = new();
+    private TeacherParameter _teacherParams = new();
 
     // --- PUANLAMA SİSTEMİ DEĞİŞKENLERİ ---
     private bool _isGradeModalOpen = false;
@@ -201,67 +225,89 @@ else
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = authState.User;
         _currentUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? user.FindFirst("sub")?.Value;
-        await LoadTeachers();
+        await GetItems();
     }
 
-    private async Task LoadTeachers() 
+    private async Task GetItems()
     {
-        _teachers = await TeacherProvider.GetAllAsync();
-        UpdateBranches();
-    }
-
-    // --- YENİ EKLENEN SP METODU ---
-    private async Task LoadWithSP()
-    {
-        // Entity Framework LINQ yerine Stored Procedure çalıştırır
-        _teachers = await TeacherProvider.GetActiveTeachersViaSPAsync();
-        UpdateBranches();
-    }
-
-    private void UpdateBranches()
-    {
-        if (_teachers != null)
+        _teachers = await TeacherProvider.GetTeachersDynamicAsync(_teacherParams);
+        
+        if (_branches.Count == 0) 
         {
-            _branches = _teachers.Where(t => t.IsActive == true)
-                                 .Select(t => t.Branch)
-                                 .Where(b => !string.IsNullOrEmpty(b))
-                                 .Distinct()
-                                 .OrderBy(b => b)
-                                 .ToList();
+            _branches = await TeacherProvider.GetBranchesAsync();
         }
     }
 
-    private IEnumerable<Teacher> FilteredTeachers
+    private async Task OnClick_Operation(string operation, Teacher? teacher = null)
     {
-        get
+        if (operation == "Add")
         {
-            if (_teachers == null) return Enumerable.Empty<Teacher>();
-
-            var query = _teachers.Where(t => t.IsActive == true);
-
-            if (!string.IsNullOrWhiteSpace(_searchText))
-            {
-                query = query.Where(t => (t.FirstName + " " + t.LastName).Contains(_searchText, StringComparison.OrdinalIgnoreCase) || t.SicilNo.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
-            }
-
-            if (!string.IsNullOrWhiteSpace(_selectedBranch))
-            {
-                query = query.Where(t => t.Branch == _selectedBranch);
-            }
-
-            return query;
+            _editTeacher = null; _firstName = _lastName = _branch = _sicilNo = _modalErrorMessage = ""; _isModalOpen = true;
+        }
+        else if (operation == "Edit" && teacher != null)
+        {
+            _editTeacher = teacher; _firstName = teacher.FirstName; _lastName = teacher.LastName; _branch = teacher.Branch; _sicilNo = teacher.SicilNo; _modalErrorMessage = ""; _isModalOpen = true;
+        }
+        else if (operation == "Delete" && teacher != null)
+        {
+            bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", Localizer["ConfirmDelete"].Value);
+            if (confirmed) { await TeacherProvider.DeleteAsync(teacher.TeacherId); await GetItems(); }
+        }
+        else if (operation == "Grade" && teacher != null)
+        {
+            await OpenGradeModal(teacher);
         }
     }
-    // -----------------------------
 
-    private void OpenAddModal() { _editTeacher = null; _firstName = _lastName = _branch = _sicilNo = _modalErrorMessage = ""; _isModalOpen = true; }
-    private void OpenEditModal(Teacher t) { _editTeacher = t; _firstName = t.FirstName; _lastName = t.LastName; _branch = t.Branch; _sicilNo = t.SicilNo; _modalErrorMessage = ""; _isModalOpen = true; }
-    private void CloseModal() => _isModalOpen = false;
-    
-    private async Task DeleteTeacher(int id) 
+    private void OnClick_Cancel()
     {
-        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", Localizer["ConfirmDelete"].Value);
-        if (confirmed) { await TeacherProvider.DeleteAsync(id); await LoadTeachers(); }
+        _isModalOpen = false;
+        _isGradeModalOpen = false;
+    }
+
+    private async Task OnClick_Save()
+    {
+        if (_isModalOpen) await SaveTeacher();
+        else if (_isGradeModalOpen) await SaveGrades();
+    }
+
+    private async Task OnChange_Filter(ChangeEventArgs e, string field)
+    {
+        if (field == "Search") _teacherParams.SearchText = e.Value?.ToString() ?? "";
+        else if (field == "Branch") _teacherParams.Branch = e.Value?.ToString() ?? "";
+        
+        _teacherParams.PageNumber = 1;
+        await GetItems();
+    }
+
+    private async Task OnChange_Filter_Reset()
+    {
+        _teacherParams.SearchText = "";
+        _teacherParams.Branch = "";
+        _teacherParams.PageNumber = 1;
+        await GetItems();
+    }
+
+    private async Task OnChange_OrderBy(ChangeEventArgs e)
+    {
+        _teacherParams.OrderBy = e.Value?.ToString();
+        await GetItems();
+    }
+
+    private async Task OnChange_PageSize(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int size))
+        {
+            _teacherParams.PageSize = size;
+            _teacherParams.PageNumber = 1;
+            await GetItems();
+        }
+    }
+
+    private async Task OnChange_PageNumber(int page)
+    {
+        _teacherParams.PageNumber = page;
+        await GetItems();
     }
 
     private async Task SaveTeacher()
@@ -283,7 +329,7 @@ else
             }
 
             _isModalOpen = false;
-            await LoadTeachers();
+            await GetItems();
         }
         catch (Exception ex)
         {
@@ -315,8 +361,6 @@ else
 
         _isGradeModalOpen = true;
     }
-
-    private void CloseGradeModal() => _isGradeModalOpen = false;
 
     private async Task SaveGrades()
     {

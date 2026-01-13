@@ -2,7 +2,7 @@
 using OgretmenPerformansTakip.Data;
 using OgretmenPerformansTakip.Models;
 
-namespace Providers
+namespace OgretmenPerformansTakip.Providers
 {
     public class ReportProvider
     {
@@ -34,38 +34,10 @@ namespace Providers
                                      .AsNoTracking()
                                      .ToListAsync();
 
-            var reportList = new List<TeacherDetailDTO>();
-
-            // 2. Veriyi DTO'ya dönüştür
-            foreach (var t in teachers)
-            {
-                double avg = 0;
-                if (t.TeacherPerformances.Count > 0)
-                {
-                    avg = t.TeacherPerformances.Average(p => p.Score);
-                }
-
-                var dto = new TeacherDetailDTO
-                {
-                    TeacherId = t.TeacherId,
-                    FullName = $"{t.FirstName} {t.LastName}",
-                    Branch = t.Branch,
-                    SicilNo = t.SicilNo,
-                    AverageScore = Math.Round(avg, 2),
-
-                    // Detayları listeye ekle
-                    Scores = t.TeacherPerformances.Select(p => new ScoreDetail
-                    {
-                        CriteriaName = p.Criteria?.CriteriaName ?? "Bilinmiyor",
-                        Score = p.Score
-                    }).ToList()
-                };
-
-                reportList.Add(dto);
-            }
-
-            // En yüksek puanlı en üstte olsun
-            return reportList.OrderByDescending(x => x.AverageScore).ToList();
+            // 2. Extension metodu kullanarak DTO'ya dönüştür (Daha temiz kod)
+            return teachers.Select(t => t.ToDetailDTO())
+                           .OrderByDescending(x => x.AverageScore)
+                           .ToList();
         }
     }
 }

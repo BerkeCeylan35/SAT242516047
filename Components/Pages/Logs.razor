@@ -1,0 +1,69 @@
+@page "/logs"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@using Providers
+@using OgretmenPerformansTakip.Models
+@using Microsoft.Extensions.Localization
+@using OgretmenPerformansTakip
+
+@attribute [Authorize(Roles = "Admin")]
+
+@inject LogProvider LogProvider
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="container mt-4">
+    <h3>@Localizer["SystemLogs"]</h3>
+
+    @if (_logs == null)
+    {
+        <p>@Localizer["Loading"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm table-striped table-hover shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>@Localizer["Date"]</th>
+                        <th>@Localizer["Actions"]</th>
+                        <th>@Localizer["Table"]</th>
+                        <th>@Localizer["Description"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in _logs)
+                    {
+                        <tr>
+                            <td>@log.LogId</td>
+                            <td>@log.LogDate</td>
+                            <td>
+                                <span class="badge @GetBadgeClass(log.ActionType)">@log.ActionType</span>
+                            </td>
+                            <td>@log.TableName</td>
+                            <td>@log.Description</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private List<LogEntry>? _logs;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _logs = await LogProvider.GetLogsAsync();
+    }
+
+    private string GetBadgeClass(string? action)
+    {
+        if (string.IsNullOrEmpty(action)) return "bg-secondary";
+        if (action.Contains("INSERT")) return "bg-success";
+        if (action.Contains("UPDATE")) return "bg-warning text-dark";
+        if (action.Contains("DELETE")) return "bg-danger";
+        return "bg-info text-dark";
+    }
+}

@@ -10,19 +10,16 @@ public partial class OgretmenContext : IdentityDbContext
     public OgretmenContext()
     {
     }
-
     public OgretmenContext(DbContextOptions<OgretmenContext> options)
         : base(options)
     {
     }
-
-    public virtual DbSet<LogsTable> LogsTables { get; set; }
+    public virtual DbSet<LogEntry> LogEntries { get; set; }
     public virtual DbSet<PerformanceCriterion> PerformanceCriteria { get; set; }
     public virtual DbSet<Teacher> Teachers { get; set; }
     public virtual DbSet<TeacherPerformance> TeacherPerformances { get; set; }
     public virtual DbSet<VwTeacherPerformanceSummary> VwTeacherPerformanceSummaries { get; set; }
 
-    // --- BURAYI TEMİZLEDİK: Artık Program.cs'den gelen ayarı dinleyecek ---
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
     }
@@ -31,7 +28,7 @@ public partial class OgretmenContext : IdentityDbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<LogsTable>(entity =>
+        modelBuilder.Entity<LogEntry>(entity =>
         {
             entity.HasKey(e => e.LogId).HasName("PK__Logs_Tab__5E54864881C667ED");
             entity.ToTable("Logs_Table");

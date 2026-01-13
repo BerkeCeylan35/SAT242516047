@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿﻿using Microsoft.EntityFrameworkCore;
 using OgretmenPerformansTakip.Data;
 using OgretmenPerformansTakip.Models;
 
-namespace Providers
+namespace OgretmenPerformansTakip.Providers
 {
     public class PerformanceProvider
     {

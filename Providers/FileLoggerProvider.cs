@@ -2,7 +2,7 @@
 using System;
 using System.IO;
 
-namespace Providers
+namespace OgretmenPerformansTakip.Providers
 {
     // Loglayıcıyı oluşturan Provider sınıfı
     public class FileLoggerProvider : ILoggerProvider

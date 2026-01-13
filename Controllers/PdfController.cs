@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Providers;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using OgretmenPerformansTakip.Models;
+using OgretmenPerformansTakip.Providers;
 
 namespace OgretmenPerformansTakip.Controllers
 {

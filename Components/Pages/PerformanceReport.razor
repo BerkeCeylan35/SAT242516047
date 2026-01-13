@@ -1,11 +1,12 @@
 ﻿@page "/report"
 @rendermode InteractiveServer
-@using Providers
+@using OgretmenPerformansTakip.Providers
 @using OgretmenPerformansTakip.Models
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.Extensions.Localization
 @using OgretmenPerformansTakip
 @using OgretmenPerformansTakip.Controllers;
+@inject IJSRuntime JSRuntime
 
 @attribute [Authorize]
 
@@ -15,9 +16,9 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3>📊 @Localizer["DetailedPerformanceReport"]</h3>
 
-    <a href="api/pdf/download" target="_blank" class="btn btn-danger">
+    <button class="btn btn-danger" @onclick="GeneratePdfAsync">
         <i class="bi bi-file-earmark-pdf-fill"></i> @Localizer["DownloadPdf"]
-    </a>
+    </button>
 </div>
 
 @if (_reportData == null)
@@ -92,31 +93,7 @@ else
         </div>
         <div class="card-body">
 
-            <div class="d-flex justify-content-center align-items-end pb-3" style="height: 450px; gap: 30px;">
-
-                @foreach (var item in _reportData.Take(10))
-                {
-                    <div class="d-flex flex-column align-items-center" style="width: 50px;">
-
-                        <span class="fw-bold mb-2">@Math.Round(item.AverageScore)</span>
-
-                        <div class="w-100 rounded-top shadow-sm @GetColorClass(item.AverageScore)"
-                             style="height: @((item.AverageScore * 3) - 20)px; min-height: 5px; transition: height 1s ease-in-out;"
-                             title="@item.FullName: @item.AverageScore">
-                        </div>
-
-                        <div class="text-muted small mt-3 text-end"
-                             style="writing-mode: vertical-rl;
-                                    transform: rotate(180deg);
-                                    height: 120px;
-                                    white-space: nowrap;
-                                    overflow: hidden;
-                                    text-overflow: ellipsis;">
-                            @item.FullName
-                        </div>
-                    </div>
-                }
-            </div>
+            <canvas id="performanceChart" style="max-height: 400px;"></canvas>
 
             <div class="text-center text-muted mt-2 small border-top pt-2">
                 @Localizer["ChartNote"]
@@ -127,18 +104,48 @@ else
 
 @code {
     private List<TeacherDetailDTO>? _reportData;
+    private bool _isChartCreated = false; 
+
+    public class ChartSeries
+    {
+        public string Label { get; set; } = "";
+        public List<double> Data { get; set; } = new();
+        public string BorderColor { get; set; } = "blue";
+        public string BackgroundColor { get; set; } = "lightblue";
+    }
 
     protected override async Task OnInitializedAsync()
     {
         _reportData = await ReportProvider.GetDetailedReportAsync();
     }
 
-    // --- EKSİK OLAN METOT BURAYA EKLENDİ ---
-    private string GetColorClass(double score)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (score >= 85) return "bg-success";        // Yeşil
-        if (score >= 70) return "bg-primary";        // Mavi
-        if (score >= 50) return "bg-warning text-dark"; // Sarı
-        return "bg-danger";                          // Kırmızı
+        if (!_isChartCreated && _reportData != null && _reportData.Count > 0)
+        {
+            _isChartCreated = true;
+            var series = GetSeriesList();
+            var labels = _reportData.Take(10).Select(x => x.FullName).ToList();
+
+            await JSRuntime.InvokeVoidAsync("myChart.createChart", "performanceChart", "line",
+                new { labels = labels, datasets = series },
+                new { responsive = true, maintainAspectRatio = false });
+        }
+    }
+
+    private List<ChartSeries> GetSeriesList()
+    {
+        var top10 = _reportData?.Take(10).ToList() ?? new List<TeacherDetailDTO>();
+        var scores = top10.Select(x => x.AverageScore).ToList();
+
+        return new List<ChartSeries>
+        {
+            new ChartSeries { Label = "Ortalama Puan", Data = scores, BorderColor = "rgb(75, 192, 192)", BackgroundColor = "rgba(75, 192, 192, 0.2)" }
+        };
+    }
+
+    private async Task GeneratePdfAsync()
+    {
+        await JSRuntime.InvokeVoidAsync("open", "api/pdf/download", "_blank");
     }
 }
